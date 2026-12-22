@@ -1,0 +1,21 @@
+# Render Blueprint — free web service for the VEXA cloud server.
+# In Render: New > Blueprint, pick this repo. You will be asked for the
+# two secret values below (sync: false = entered in the dashboard,
+# never committed to git).
+services:
+  - type: web
+    name: vexa-cloud
+    runtime: node
+    plan: free
+    buildCommand: ""        # zero dependencies — nothing to build/install
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: ACCESS_CODE    # the code users type in VEXA to join
+        sync: false
+      - key: ADMIN_PASSWORD # password for VEXA Admin cloud mode / admin API
+        sync: false
+      # PORT is provided by Render automatically. Raw TCP (49330) is NOT
+      # exposed on Render — clients connect over wss:// (WebSocket /ws).
