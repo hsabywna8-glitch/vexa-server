@@ -1,0 +1,1 @@
+{"description":"VEXA messenger cloud server — zero-dependency Node.js (WebSocket /ws + raw TCP newline-JSON + admin HTTP API)","engines":{"node":">=18"},"license":"UNLICENSED","main":"server.js","name":"vexa-cloud-server","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}
